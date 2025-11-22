@@ -1,0 +1,249 @@
+1. Annual Salary Calculation
+
+sql
+DECLARE
+    basic_salary NUMBER := 5000;
+    bonus NUMBER := 1000;
+    annual_salary NUMBER;
+BEGIN
+    annual_salary := (basic_salary + bonus) * 12;
+    DBMS_OUTPUT.PUT_LINE('Annual Salary: ' || annual_salary);
+END;
+/
+2. Average Marks Calculation
+
+sql
+DECLARE
+    marks1 NUMBER := 85;
+    marks2 NUMBER := 90;
+    marks3 NUMBER := 78;
+    average_marks NUMBER;
+BEGIN
+    average_marks := (marks1 + marks2 + marks3) / 3;
+    DBMS_OUTPUT.PUT_LINE('Average Marks: ' || ROUND(average_marks, 2));
+END;
+/
+2. Conditional Statements
+
+3. Bank Balance Check
+
+sql
+DECLARE
+    balance NUMBER := 3500;
+BEGIN
+    IF balance < 1000 THEN
+        DBMS_OUTPUT.PUT_LINE('Low Balance');
+    ELSIF balance BETWEEN 1000 AND 5000 THEN
+        DBMS_OUTPUT.PUT_LINE('Sufficient Balance');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('High Balance');
+    END IF;
+END;
+/
+4. Grading System
+
+sql
+DECLARE
+    percentage NUMBER := 82;
+    grade VARCHAR2(10);
+BEGIN
+    grade := CASE
+        WHEN percentage BETWEEN 90 AND 100 THEN 'A Grade'
+        WHEN percentage BETWEEN 75 AND 89 THEN 'B Grade'
+        WHEN percentage BETWEEN 50 AND 74 THEN 'C Grade'
+        ELSE 'Fail'
+    END;
+    DBMS_OUTPUT.PUT_LINE('Grade: ' || grade);
+END;
+/
+5. Shopping Discount
+
+sql
+DECLARE
+    bill_amount NUMBER := 3000;
+    discount NUMBER;
+    final_bill NUMBER;
+BEGIN
+    IF bill_amount > 5000 THEN
+        discount := bill_amount * 0.20;
+    ELSIF bill_amount BETWEEN 2000 AND 5000 THEN
+        discount := bill_amount * 0.10;
+    ELSE
+        discount := 0;
+    END IF;
+    
+    final_bill := bill_amount - discount;
+    DBMS_OUTPUT.PUT_LINE('Final Bill: ' || final_bill);
+END;
+/
+3. Looping
+
+6. Multiplication Table
+
+sql
+DECLARE
+    num NUMBER := 7;
+BEGIN
+    FOR i IN 1..10 LOOP
+        DBMS_OUTPUT.PUT_LINE(num || ' x ' || i || ' = ' || (num * i));
+    END LOOP;
+END;
+/
+7. Print Employee IDs
+
+sql
+BEGIN
+    FOR emp_id IN 100..120 LOOP
+        DBMS_OUTPUT.PUT_LINE('Employee ID: ' || emp_id);
+    END LOOP;
+END;
+/
+8. Factorial Calculation
+
+sql
+DECLARE
+    num NUMBER := 5;
+    factorial NUMBER := 1;
+    counter NUMBER := 1;
+BEGIN
+    WHILE counter <= num LOOP
+        factorial := factorial * counter;
+        counter := counter + 1;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Factorial of ' || num || ' is ' || factorial);
+END;
+/
+9. Countdown Timer
+
+sql
+BEGIN
+    FOR i IN REVERSE 1..10 LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+/
+4. Table-Based Scenarios
+
+10. IT Department Employees
+
+sql
+BEGIN
+    FOR emp_rec IN (SELECT emp_name FROM employees WHERE dept_id = 'IT') LOOP
+        DBMS_OUTPUT.PUT_LINE(emp_rec.emp_name);
+    END LOOP;
+END;
+/
+11. Salary Increase
+
+sql
+BEGIN
+    FOR emp_rec IN (SELECT emp_id, salary FROM employees WHERE salary < 3000) LOOP
+        UPDATE employees 
+        SET salary = salary * 1.10 
+        WHERE emp_id = emp_rec.emp_id;
+    END LOOP;
+    COMMIT;
+END;
+/
+12. Above Average Salary
+
+sql
+DECLARE
+    avg_salary NUMBER;
+BEGIN
+    SELECT AVG(salary) INTO avg_salary FROM employees;
+    
+    FOR emp_rec IN (SELECT emp_name, salary FROM employees WHERE salary > avg_salary) LOOP
+        DBMS_OUTPUT.PUT_LINE(emp_rec.emp_name || ' - ' || emp_rec.salary);
+    END LOOP;
+END;
+/
+13. Earner Classification
+
+sql
+BEGIN
+    FOR emp_rec IN (SELECT emp_name, salary FROM employees) LOOP
+        IF emp_rec.salary > 8000 THEN
+            DBMS_OUTPUT.PUT_LINE(emp_rec.emp_name || ' - High Earner');
+        ELSIF emp_rec.salary BETWEEN 4000 AND 8000 THEN
+            DBMS_OUTPUT.PUT_LINE(emp_rec.emp_name || ' - Mid Earner');
+        ELSE
+            DBMS_OUTPUT.PUT_LINE(emp_rec.emp_name || ' - Low Earner');
+        END IF;
+    END LOOP;
+END;
+/
+14. Department Salary Cost
+
+sql
+BEGIN
+    FOR dept_rec IN (
+        SELECT dept_id, SUM(salary) as total_salary 
+        FROM employees 
+        GROUP BY dept_id
+    ) LOOP
+        DBMS_OUTPUT.PUT_LINE('Dept ' || dept_rec.dept_id || ': ' || dept_rec.total_salary);
+    END LOOP;
+END;
+/
+5. Challenge Level
+
+15. Fibonacci Sequence
+
+sql
+DECLARE
+    n NUMBER := 10;
+    a NUMBER := 0;
+    b NUMBER := 1;
+    temp NUMBER;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Fibonacci Sequence:');
+    DBMS_OUTPUT.PUT_LINE(a);
+    DBMS_OUTPUT.PUT_LINE(b);
+    
+    FOR i IN 3..n LOOP
+        temp := a + b;
+        DBMS_OUTPUT.PUT_LINE(temp);
+        a := b;
+        b := temp;
+    END LOOP;
+END;
+/
+16. Bank Transactions
+
+sql
+DECLARE
+    final_balance NUMBER := 0;
+BEGIN
+    FOR txn_rec IN (SELECT amount, type FROM transactions) LOOP
+        IF txn_rec.type = 'CREDIT' THEN
+            final_balance := final_balance + txn_rec.amount;
+        ELSIF txn_rec.type = 'DEBIT' THEN
+            final_balance := final_balance - txn_rec.amount;
+        END IF;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Final Balance: ' || final_balance);
+END;
+/
+17. Employee Details Procedure
+
+sql
+CREATE OR REPLACE PROCEDURE get_employee_details(p_emp_id IN NUMBER) IS
+    v_emp_name employees.emp_name%TYPE;
+    v_dept_name VARCHAR2(50);
+    v_salary employees.salary%TYPE;
+BEGIN
+    SELECT e.emp_name, d.dept_name, e.salary
+    INTO v_emp_name, v_dept_name, v_salary
+    FROM employees e
+    JOIN departments d ON e.dept_id = d.dept_id
+    WHERE e.emp_id = p_emp_id;
+    
+    DBMS_OUTPUT.PUT_LINE('Name: ' || v_emp_name);
+    DBMS_OUTPUT.PUT_LINE('Department: ' || v_dept_name);
+    DBMS_OUTPUT.PUT_LINE('Salary: ' || v_salary);
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Employee not found');
+END;
+/
